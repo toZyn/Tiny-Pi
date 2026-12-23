@@ -1,0 +1,27 @@
+{
+  "name": "tiny-pi",
+  "version": "1.0.0",
+  "description": "Tiny PI - Access to Free Pi Cli models",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./history": "./src/history.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples/verify-guest.mjs",
+    "examples/verify-github.mjs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "verify:guest": "node examples/verify-guest.mjs",
+    "verify:github": "node examples/verify-github.mjs"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}
