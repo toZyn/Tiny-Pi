@@ -2,6 +2,17 @@
 
 An unofficial, dependency-free Node.js client for FreePi. It sends HTTP requests directly without launching the CLI or executing model tool calls. Requires Node.js 22 or later.
 
+## Learn by running the code
+
+| What you want to do | Open this lesson |
+| --- | --- |
+| See words appear in a terminal without signing in | [Streaming workshop: server and consumer](docs/WORKSHOP.md#lab-1-run-the-provider) |
+| Debug a broken stream or measure first response time | [Read the wire format and interrupt a response](docs/WORKSHOP.md#lab-2-follow-a-single-reply) |
+| Connect GitHub and run real inference | [Live provider](docs/WORKSHOP.md#lab-4-switch-to-live-inference) |
+| Understand how conversation memory works | [Inspect messages across two clients](docs/WORKSHOP.md#lab-5-decide-who-owns-memory) |
+| Let a model call a local function | [Inventory lookup with a complete tool round trip](docs/COOKBOOK.md#3-let-a-model-request-a-local-function) |
+| Check credits, retrieve ads, work with images, or resume video jobs | [Service cookbook](docs/COOKBOOK.md) |
+
 ## Install
 
 From your application directory, install a packaged [GitHub release](https://github.com/toZyn/Tiny-Pi/releases):
