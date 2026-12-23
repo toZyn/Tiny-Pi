@@ -72,6 +72,21 @@ Saved messages: 4
 
 `finishGitHub` returns a FreePi token and installs it on the first instance. The program passes that token to the second instance in memory. It does not write the token to disk. The history store writes the messages, and the second instance uses the same session ID to load them. If GitHub approval expires, rerun the program to get a new code. If no eligible unlimited model is listed, the program stops instead of silently spending credits.
 
+### How to see responses in real time
+
+The reply is printed as it arrives, not after `await pi.send(...)` completes. The `onDelta` callback receives each text fragment, and `process.stdout.write` writes the fragment without adding a newline. Add the final newline only when the stream finishes. Use a longer prompt if `OK` arrives in one fragment:
+
+```js
+await pi.send(id, 'Explain how DNS works in five short paragraphs.', {
+  max_tokens: 500,
+  timeout: 60_000,
+  onDelta: fragment => process.stdout.write(fragment),
+});
+process.stdout.write('\n');
+```
+
+This is an extra live request and may use your allowance. If you need raw protocol chunks rather than plain text, use `for await (const chunk of pi.chat.stream({ model: model.id, messages }))`. Forward each chunk immediately to your consumer; collecting all chunks and then returning a JSON response is not real-time streaming. Neither mode guarantees one event per token or eliminates upstream buffering.
+
 ## 3. Inspect the history after the chat exits
 
 ```sh
