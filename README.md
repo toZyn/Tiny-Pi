@@ -18,6 +18,10 @@ npm install github:toZyn/Tiny-Pi#main
 
 For reproducible deployments, prefer a release or pin a commit. On `main`, a new `package.json` version triggers tests, a package installation check, and publication of the versioned tarball to GitHub Releases. This workflow does not publish to the npm registry.
 
+## Start here
+
+Follow the [hands-on tutorial](docs/TUTORIAL.md) to start with an empty directory, sign in, stream two replies, and inspect the saved session. The guide includes complete copy-and-run code and expected output.
+
 ## Documentation
 
 - [Integration guide](docs/GUIDE.md): installation, GitHub authorization, streaming, persistent history, ads, credit handling, and troubleshooting.
