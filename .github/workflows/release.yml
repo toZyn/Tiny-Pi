@@ -1,0 +1,45 @@
+name: Release npm package
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: npm-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Pack and smoke-test
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive=$(npm pack --quiet --pack-destination "$RUNNER_TEMP")
+          work=$(mktemp -d)
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/$archive"
+          (cd "$work" && node --input-type=module -e 'import { TinyPi } from "tiny-pi"; new TinyPi()')
+          printf 'RELEASE_TAG=v%s\nARCHIVE=%s/%s\n' "$version" "$RUNNER_TEMP" "$archive" >> "$GITHUB_ENV"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            printf 'Release %s already exists.\n' "$RELEASE_TAG"
+          else
+            gh release create "$RELEASE_TAG" "$ARCHIVE" --target "$GITHUB_SHA" --title "$RELEASE_TAG" --generate-notes
+          fi

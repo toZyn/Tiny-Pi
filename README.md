@@ -2,29 +2,27 @@
 
 An unofficial, dependency-free Node.js client for FreePi. It sends HTTP requests directly without launching the CLI or executing model tool calls. Requires Node.js 22 or later.
 
-## Install and test
+## Install
+
+From your application directory, install a packaged [GitHub release](https://github.com/toZyn/Tiny-Pi/releases):
 
 ```sh
-cd /root/free-pi-module
-npm test
-npm pack
-# From your application directory:
-npm install /root/free-pi-module/tiny-pi-1.0.0.tgz
+npm install https://github.com/toZyn/Tiny-Pi/releases/download/v1.0.1/tiny-pi-1.0.1.tgz
 ```
+
+Or install directly from the repository:
+
+```sh
+npm install github:toZyn/Tiny-Pi#main
+```
+
+For reproducible deployments, prefer a release or pin a commit. On `main`, a new `package.json` version triggers tests, a package installation check, and publication of the versioned tarball to GitHub Releases. This workflow does not publish to the npm registry.
 
 ## Guest compatibility check
 
 The reference is the published `free-pi-cli@0.6.45`. The comparison launches it in a temporary home against a loopback server and compares the guest route, JSON body, and authentication-related headers with Tiny PI. A guest refusal triggers the official CLI's sign-in fallback; Tiny PI instead returns the refusal to the caller. It does not retry account creation or silently switch identity.
 
-To reproduce, install Python `pexpect`, then run:
-
-```sh
-archive=$(cd /root/free-pi-module && npm pack --quiet)
-work=$(mktemp -d)
-cd "$work"
-npm install --ignore-scripts free-pi-cli@0.6.45 "/root/free-pi-module/$archive"
-python3 /root/free-pi-module/test/compare_cli.py
-```
+This maintainer check requires a checkout of this repository, the published reference CLI, and Python `pexpect`. It is not required to install or use Tiny PI.
 
 The local HTTP test covers a successful guest lifecycle. A live `403 guest_unavailable` with `reason: disabled` means the backend did not issue credentials; it does not establish whether an authenticated guest chat or reset works in production.
 
