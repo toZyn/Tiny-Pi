@@ -18,6 +18,13 @@ npm install github:toZyn/Tiny-Pi#main
 
 For reproducible deployments, prefer a release or pin a commit. On `main`, a new `package.json` version triggers tests, a package installation check, and publication of the versioned tarball to GitHub Releases. This workflow does not publish to the npm registry.
 
+## Documentation
+
+- [Integration guide](docs/GUIDE.md): installation, GitHub authorization, streaming, persistent history, ads, credit handling, and troubleshooting.
+- [API reference](docs/API.md): client options and callable methods by namespace.
+- [Provider deployment guide](docs/PROVIDER.md): per-user credentials, daily quota and cost controls, non-blocking ad requests, and production checks.
+- [Service compatibility](compare.md): tested features, server restrictions, and known gaps compared with Free Pi CLI.
+
 ## Guest compatibility check
 
 The reference is the published `free-pi-cli@0.6.45`. The comparison launches it in a temporary home against a loopback server and compares the guest route, JSON body, and authentication-related headers with Tiny PI. A guest refusal triggers the official CLI's sign-in fallback; Tiny PI instead returns the refusal to the caller. It does not retry account creation or silently switch identity.
